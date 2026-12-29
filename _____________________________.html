@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پیگیری سفارش — پنل مجازی تاجن (TAJEN)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1edd967ee3d9d074===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-primary': '#101B35',
+        'on-navy-primary': '#FFFFFF',
+        'navy-card': '#1B2945',
+        'on-navy-card': '#FFFFFF',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#101B35',
+        'soft-white': '#F4F6FA',
+        'on-soft-white': '#101B35',
+        'muted-slate': '#AAB4C5',
+        'primary': '#101B35',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B2945',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#25304B',
+        'on-secondary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#101B35',
+        'surface-container-low': '#F4F6FA',
+        'surface-container': '#EFF1F5',
+        'surface-container-high': '#E0E3E6',
+        'on-surface-variant': '#535E7B',
+        'outline': '#C4C7CA',
+        'outline-variant': '#E0E3E6',
+        'navy-outline': '#25304B',
+        'accent-gold': '#D4AF37',
+        'on-accent-gold': '#101B35',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-soft-white text-on-surface font-body overflow-x-hidden">
+  <!-- Centered Mobile-First App Shell -->
+  <div class="max-w-md mx-auto min-h-screen bg-surface border-x border-outline-variant flex flex-col pb-24 relative">
+
+    <!-- Top App Header -->
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="../tajen-home/TajenHome.html" class="flex items-center gap-gutter-sm shrink-0">
+          <div class="w-10 h-10 rounded-md bg-navy-primary flex items-center justify-center shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 17L5.5 7L10 11.5L12 5L14 11.5L18.5 7L21 17H3Z" stroke="#D4AF37" stroke-width="1.8" stroke-linejoin="round"></path>
+              <path d="M4.5 19.5H19.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-navy-primary leading-tight">پنل مجازی تاجن</span>
+            <span class="font-mono text-label-sm text-on-surface-variant">TAJEN</span>
+          </div>
+        </a>
+
+        <a href="../tajen-home/TajenHome.html" class="inline-flex items-center gap-gutter-xs px-3 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+          <span>سفارش جدید</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Tracking Content -->
+    <main class="flex-1 bg-soft-white px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+
+      <section class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-md text-navy-primary">پیگیری وضعیت سفارش</h1>
+          <p class="font-body text-body-md text-on-surface-variant">
+            برای حفظ حریم خصوصی، شماره سفارش و شماره موبایل خود را وارد کنید.
+          </p>
+        </div>
+
+        <form id="tracking-form" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface">شماره سفارش</span>
+            <input id="track-order-id" type="text" dir="ltr" required placeholder="TJ-10482" class="w-full min-h-12 rounded-md border border-outline bg-surface px-gutter-md py-3 font-mono text-mono-md text-on-surface focus:border-navy-primary focus:ring-2 focus:ring-navy-primary/20 outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface">شماره موبایل</span>
+            <input id="track-phone" type="tel" dir="ltr" required placeholder="09120001122" class="w-full min-h-12 rounded-md border border-outline bg-surface px-gutter-md py-3 font-mono text-mono-md text-on-surface focus:border-navy-primary focus:ring-2 focus:ring-navy-primary/20 outline-none">
+          </label>
+          <button type="submit" class="w-full min-h-12 py-3 rounded-md bg-primary text-on-primary font-label text-title-md active:scale-95 transition-transform cursor-pointer">
+            بررسی وضعیت سفارش
+          </button>
+        </form>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs text-label-md text-on-surface-variant">
+          <span>نمونه آزمایشی:</span>
+          <button type="button" id="fill-demo-track" class="px-2.5 py-1.5 rounded bg-soft-white border border-outline-variant font-mono text-label-sm text-navy-primary cursor-pointer" dir="ltr">
+            TJ-10482 / 09120001122
+          </button>
+        </div>
+      </section>
+
+      <!-- Error State -->
+      <div id="track-error" hidden class="bg-error-container text-on-error-container rounded-lg p-gutter-md flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">error</span>
+        <p class="font-label text-label-md">سفارشی با این مشخصات یافت نشد.</p>
+      </div>
+
+      <!-- Result Card -->
+      <section id="track-result" hidden class="bg-navy-primary text-on-navy-primary rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm border-b border-navy-outline pb-gutter-sm">
+          <div>
+            <span class="font-label text-label-sm text-muted-slate">شماره سفارش</span>
+            <h2 id="res-order-id" class="font-mono text-title-lg text-accent-gold tabular-nums" dir="ltr">TJ-10482</h2>
+          </div>
+          <span id="res-status-badge" class="px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">در حال انجام</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="bg-navy-card rounded-md p-gutter-sm flex items-center justify-between">
+            <span class="font-label text-label-md text-muted-slate">نوع خدمات</span>
+            <span id="res-service" class="font-title text-label-lg text-pure-white">تلگرام — ممبر واقعی</span>
+          </div>
+          <div class="bg-navy-card rounded-md p-gutter-sm flex items-center justify-between">
+            <span class="font-label text-label-md text-muted-slate">تعداد</span>
+            <span id="res-qty" class="font-title text-label-lg text-pure-white tabular-nums">۱,۰۰۰ عدد</span>
+          </div>
+          <div class="bg-navy-card rounded-md p-gutter-sm flex items-center justify-between">
+            <span class="font-label text-label-md text-muted-slate">مبلغ</span>
+            <span id="res-amount" class="font-title text-label-lg text-pure-white tabular-nums">۶۹,۰۰۰ تومان</span>
+          </div>
+          <div class="bg-navy-card rounded-md p-gutter-sm flex items-center justify-between">
+            <span class="font-label text-label-md text-muted-slate">وضعیت پرداخت</span>
+            <span id="res-payment-badge" class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">پرداخت موفق</span>
+          </div>
+          <div class="bg-navy-card rounded-md p-gutter-sm flex items-center justify-between">
+            <span class="font-label text-label-md text-muted-slate">کد پیگیری زرین‌پال</span>
+            <span id="res-ref-id" class="font-mono text-label-lg text-accent-gold tabular-nums" dir="ltr">-</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Mobile Bottom Navigation -->
+    <nav class="fixed bottom-0 inset-x-0 max-w-md mx-auto bg-surface border-t border-outline-variant z-30 h-16 grid grid-cols-3 items-center px-gutter-xs" aria-label="منوی اصلی موبایل">
+      <a href="../tajen-home/TajenHome.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant font-label text-label-sm py-1">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span>خانه</span>
+      </a>
+      <a href="../tajen-home/TajenHome.html#service-builder" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant font-label text-label-sm py-1">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">apps</span>
+        <span>سفارش</span>
+      </a>
+      <a href="../tajen-tracking/TajenTracking.html" class="flex flex-col items-center justify-center gap-0.5 text-navy-primary font-label text-label-sm py-1">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">manage_search</span>
+        <span>پیگیری</span>
+      </a>
+    </nav>
+
+    <!-- Floating Support Widget -->
+    <div class="fixed bottom-20 left-4 z-40 flex flex-col items-start gap-gutter-sm">
+      <div id="support-popup" hidden class="w-64 bg-surface border border-outline-variant rounded-lg p-gutter-md shadow-xl flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+          <span class="font-title text-title-md text-navy-primary">پشتیبانی تاجن</span>
+          <button type="button" id="close-support-btn" aria-label="بستن پشتیبانی" class="text-on-surface-variant cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <a id="support-tg-link" href="#" target="_blank" rel="noopener" class="min-h-11 flex items-center gap-gutter-sm px-gutter-md py-2 rounded-md bg-soft-white text-navy-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
+            <span>پشتیبانی تلگرام</span>
+          </a>
+          <a id="support-sms-link" href="#" class="min-h-11 flex items-center gap-gutter-sm px-gutter-md py-2 rounded-md bg-soft-white text-navy-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sms</span>
+            <span>ارسال پیامک</span>
+          </a>
+          <a id="support-tel-link" href="#" class="min-h-11 flex items-center gap-gutter-sm px-gutter-md py-2 rounded-md bg-soft-white text-navy-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+            <span>تماس تلفنی</span>
+          </a>
+        </div>
+        <p id="support-empty-notice" hidden class="font-label text-label-sm text-on-warning-container bg-warning-container px-2.5 py-1.5 rounded">
+          اطلاعات تماس هنوز در پنل مدیریت تنظیم نشده است.
+        </p>
+      </div>
+
+      <button type="button" id="toggle-support-btn" aria-label="پشتیبانی آنلاین" class="inline-flex items-center gap-gutter-xs px-gutter-md py-3 rounded-full bg-navy-primary text-pure-white border border-accent-gold shadow-lg active:scale-95 transition-transform cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg text-accent-gold" aria-hidden="true">support_agent</span>
+        <span class="font-label text-label-lg">پشتیبانی</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'tajen_panel_db_v1';
+      const FALLBACK_ORDERS = [
+        { id: 'TJ-10482', customerName: 'سارا کریمی', phone: '09120001122', platform: 'تلگرام', service: 'ممبر واقعی', qty: 1000, amount: 69000, date: '۱۴۰۵/۱۰/۰۷', paymentStatus: 'پرداخت موفق', orderStatus: 'در حال انجام' }
+      ];
+
+      function loadDB() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return { orders: FALLBACK_ORDERS, support: {} };
+      }
+
+      function formatNum(n) { return Number(n || 0).toLocaleString('fa-IR'); }
+
+      document.getElementById('fill-demo-track').addEventListener('click', () => {
+        document.getElementById('track-order-id').value = 'TJ-10482';
+        document.getElementById('track-phone').value = '09120001122';
+      });
+
+      document.getElementById('tracking-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const db = loadDB();
+        const id = document.getElementById('track-order-id').value.trim().toUpperCase();
+        const phone = document.getElementById('track-phone').value.trim();
+
+        const found = (db.orders || FALLBACK_ORDERS).find(o => o.id.toUpperCase() === id && o.phone === phone);
+        document.getElementById('track-error').hidden = Boolean(found);
+        document.getElementById('track-result').hidden = !found;
+
+        if (found) {
+          document.getElementById('res-order-id').textContent = found.id;
+          document.getElementById('res-service').textContent = `${found.platform} — ${found.service}`;
+          document.getElementById('res-qty').textContent = `${formatNum(found.qty)} عدد`;
+          document.getElementById('res-amount').textContent = `${formatNum(found.amount)} تومان`;
+          document.getElementById('res-payment-badge').textContent = found.paymentStatus;
+          document.getElementById('res-status-badge').textContent = found.orderStatus;
+          document.getElementById('res-ref-id').textContent = found.refId || '-';
+        }
+      });
+
+      document.getElementById('toggle-support-btn').addEventListener('click', () => {
+        const db = loadDB();
+        const sup = db.support || {};
+        const pop = document.getElementById('support-popup');
+        pop.hidden = !pop.hidden;
+        document.getElementById('support-empty-notice').hidden = Boolean(sup.telegramId || sup.smsNumber || sup.phoneNumber);
+        document.getElementById('support-tg-link').href = sup.telegramId ? `https://t.me/${sup.telegramId.replace('@', '')}` : '#';
+        document.getElementById('support-sms-link').href = sup.smsNumber ? `sms:${sup.smsNumber}` : '#';
+        document.getElementById('support-tel-link').href = sup.phoneNumber ? `tel:${sup.phoneNumber}` : '#';
+      });
+      document.getElementById('close-support-btn').addEventListener('click', () => { document.getElementById('support-popup').hidden = true; });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,757 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="overflow-x-hidden"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل مدیریت اختصاصی تاجن (TAJEN Admin)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1edd967ee3d9d074===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-primary': '#101B35',
+        'on-navy-primary': '#FFFFFF',
+        'navy-card': '#1B2945',
+        'on-navy-card': '#FFFFFF',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#101B35',
+        'soft-white': '#F4F6FA',
+        'on-soft-white': '#101B35',
+        'muted-slate': '#AAB4C5',
+        'primary': '#101B35',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B2945',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#25304B',
+        'on-secondary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#101B35',
+        'surface-container-low': '#F4F6FA',
+        'surface-container': '#EFF1F5',
+        'surface-container-high': '#E0E3E6',
+        'on-surface-variant': '#535E7B',
+        'outline': '#C4C7CA',
+        'outline-variant': '#E0E3E6',
+        'navy-outline': '#25304B',
+        'accent-gold': '#D4AF37',
+        'on-accent-gold': '#101B35',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-soft-white text-on-surface font-body w-full overflow-x-hidden">
+  <div class="w-full max-w-md mx-auto min-h-screen bg-surface border-x border-outline-variant flex flex-col relative">
+
+    <!-- Admin Login Gate -->
+    <section id="admin-login-view" class="w-full min-w-0 min-h-screen flex items-center justify-center p-gutter-md bg-navy-primary">
+      <div class="bg-surface border border-outline-variant rounded-lg w-full min-w-0 p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-navy-primary flex items-center justify-center shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 17L5.5 7L10 11.5L12 5L14 11.5L18.5 7L21 17H3Z" stroke="#D4AF37" stroke-width="1.8" stroke-linejoin="round"></path>
+              <path d="M4.5 19.5H19.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-headline text-title-lg text-navy-primary">ورود به پنل مدیریت تاجن</h1>
+            <p class="font-body text-label-md text-on-surface-variant">دسترسی اختصاصی مدیر کل</p>
+          </div>
+        </div>
+
+        <form id="admin-login-form" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface">ایمیل مدیر کل</span>
+            <input id="admin-email-input" type="email" dir="ltr" required autocomplete="email" placeholder="example@gmail.com" class="w-full min-w-0 min-h-12 rounded-md border border-outline px-gutter-md py-3 font-mono text-mono-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface">رمز عبور</span>
+            <input id="admin-pass-input" type="password" dir="ltr" required autocomplete="current-password" placeholder="••••••••" class="w-full min-w-0 min-h-12 rounded-md border border-outline px-gutter-md py-3 font-mono text-mono-md">
+          </label>
+          <p id="admin-login-error" hidden class="font-label text-label-md text-on-error-container bg-error-container px-3 py-2 rounded">
+            دسترسی غیرمجاز: فقط ایمیل مدیر مجاز به ورود است.
+          </p>
+          <button type="submit" class="w-full min-h-12 py-3 rounded-md bg-primary text-on-primary font-label text-title-md active:scale-95 transition-transform cursor-pointer">
+            ورود امن به داشبورد
+          </button>
+        </form>
+
+        <div class="bg-soft-white rounded-md p-gutter-sm text-center font-body text-label-sm text-on-surface-variant">
+          این بخش صرفاً برای حساب مدیر کل مجاز است و برای سایر کاربران قابل مشاهده نیست.
+        </div>
+        <a href="../tajen-home/TajenHome.html" class="text-center font-label text-label-md text-navy-primary py-2">بازگشت به صفحه اصلی سایت</a>
+      </div>
+    </section>
+
+    <!-- Admin Dashboard Workspace -->
+    <div id="admin-app-view" hidden class="min-h-screen flex flex-col bg-soft-white pb-8">
+      <header class="bg-navy-primary text-pure-white border-b border-navy-outline sticky top-0 z-30">
+        <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="font-headline text-title-md text-pure-white">پنل مدیریت تاجن</span>
+            <span class="px-2 py-0.5 rounded bg-navy-card text-accent-gold font-mono text-label-sm">ADMIN</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../tajen-home/TajenHome.html" class="font-label text-label-md text-muted-slate">مشاهده سایت</a>
+            <button type="button" id="admin-logout-btn" class="px-3 py-1.5 rounded bg-navy-card border border-navy-outline font-label text-label-sm text-pure-white cursor-pointer">خروج</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile-friendly Tab Switcher -->
+      <div class="bg-surface border-b border-outline-variant px-gutter-md py-2.5 grid grid-cols-2 gap-gutter-xs">
+        <button type="button" data-admin-tab="dashboard" class="admin-tab-btn min-h-10 px-2 py-1.5 rounded-md font-label text-label-md cursor-pointer">داشبورد</button>
+        <button type="button" data-admin-tab="orders" class="admin-tab-btn min-h-10 px-2 py-1.5 rounded-md font-label text-label-md cursor-pointer">تمام سفارش‌ها</button>
+        <button type="button" data-admin-tab="platforms" class="admin-tab-btn min-h-10 px-2 py-1.5 rounded-md font-label text-label-md cursor-pointer">مدیریت اپلیکیشن‌ها</button>
+        <button type="button" data-admin-tab="settings" class="admin-tab-btn min-h-10 px-2 py-1.5 rounded-md font-label text-label-md cursor-pointer">پشتیبانی و اعلان</button>
+      </div>
+
+      <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+
+        <!-- TAB 1: Dashboard -->
+        <section id="tab-dashboard" class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <article class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">کل سفارش‌ها</span>
+              <span id="stat-total-orders" class="font-headline text-headline-md text-navy-primary tabular-nums">۰</span>
+            </article>
+            <article class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">سفارش‌های امروز</span>
+              <span id="stat-today-orders" class="font-headline text-headline-md text-navy-primary tabular-nums">۰</span>
+            </article>
+            <article class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">در حال بررسی / تکمیل</span>
+              <span id="stat-pending-orders" class="font-headline text-headline-md text-warning tabular-nums">۰</span>
+            </article>
+            <article class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">تکمیل شده</span>
+              <span id="stat-completed-orders" class="font-headline text-headline-md text-on-success-container tabular-nums">۰</span>
+            </article>
+          </div>
+          <article class="bg-navy-primary text-pure-white rounded-lg p-gutter-md flex items-center justify-between">
+            <span class="font-label text-label-md text-muted-slate">مجموع پرداخت‌های موفق</span>
+            <span id="stat-total-revenue" class="font-headline text-title-lg text-accent-gold tabular-nums">۰ تومان</span>
+          </article>
+
+          <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-title-md text-navy-primary">آخرین سفارش‌ها</h2>
+              <button type="button" id="goto-all-orders-btn" class="font-label text-label-sm text-navy-primary underline cursor-pointer">مشاهده همه</button>
+            </div>
+            <div id="dashboard-recent-orders" class="flex flex-col gap-gutter-xs"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: تمام سفارش‌ها (All Orders with Search, Filter, 1-Click Status, Copy & Open Links) -->
+        <section id="tab-orders" hidden class="flex flex-col gap-gutter-md">
+          <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-title-md text-navy-primary">تمام سفارش‌ها</h2>
+
+            <!-- Search by Order Code -->
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute right-3 pointer-events-none" aria-hidden="true">search</span>
+              <input id="orders-search-input" type="text" dir="ltr" placeholder="جست‌وجو با کد سفارش (مثلاً TJ-10482)" class="w-full min-h-11 rounded-md border border-outline bg-soft-white pr-10 pl-3 py-2 font-mono text-label-md text-on-surface focus:border-navy-primary focus-visible:ring-2 focus-visible:ring-primary outline-none">
+            </div>
+
+            <!-- Filter by Status -->
+            <div class="grid grid-cols-4 gap-1">
+              <button type="button" data-order-filter="all" class="order-filter-btn py-2 px-1 rounded font-label text-label-sm cursor-pointer">همه</button>
+              <button type="button" data-order-filter="در حال بررسی" class="order-filter-btn py-2 px-1 rounded font-label text-label-sm cursor-pointer">در حال بررسی</button>
+              <button type="button" data-order-filter="در حال تکمیل" class="order-filter-btn py-2 px-1 rounded font-label text-label-sm cursor-pointer">در حال تکمیل</button>
+              <button type="button" data-order-filter="تکمیل شده" class="order-filter-btn py-2 px-1 rounded font-label text-label-sm cursor-pointer">تکمیل شده</button>
+            </div>
+          </div>
+
+          <div id="admin-orders-list" class="flex flex-col gap-gutter-md"></div>
+        </section>
+
+        <!-- TAB 3: مدیریت اپلیکیشن‌ها (Logos, App Names, Active/Inactive + Service Pricing) -->
+        <section id="tab-platforms" hidden class="flex flex-col gap-gutter-md">
+          <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-title-md text-navy-primary">مدیریت اپلیکیشن‌ها</h2>
+            <p class="font-body text-label-md text-on-surface-variant">لوگو و نام هر اپلیکیشن را تغییر دهید یا آن را فعال/غیرفعال کنید. تغییرات بلافاصله در صفحه اصلی نمایش داده می‌شوند.</p>
+            <div id="admin-platform-toggles" class="flex flex-col gap-gutter-md"></div>
+          </div>
+
+          <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-md text-navy-primary">تنظیم تعرفه خدمات</h2>
+              <select id="admin-pricing-platform-select" class="rounded-md border border-outline px-2 py-1.5 font-label text-label-md">
+                <option value="telegram">تلگرام</option>
+                <option value="rubika">روبیکا</option>
+                <option value="eitaa">ایتا</option>
+                <option value="bale">بله</option>
+              </select>
+            </div>
+            <div id="admin-services-editor" class="flex flex-col gap-gutter-md"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: Support Settings -->
+        <section id="tab-settings" hidden class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-title-md text-navy-primary">تنظیمات پشتیبانی و اعلان</h2>
+            <p class="font-body text-label-md text-on-surface-variant">اطلاعات تماس مدیر به‌صورت پیش‌فرض خالی است و پس از ذخیره در دکمه پشتیبانی تمام صفحات فعال می‌شود.</p>
+          </div>
+          <form id="admin-settings-form" class="flex flex-col gap-gutter-sm">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface">آیدی تلگرام پشتیبانی</span>
+              <input id="set-tg-id" type="text" dir="ltr" placeholder="@tajen_support" class="min-h-11 rounded-md border border-outline px-3 py-2 font-mono text-mono-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface">شماره موبایل (پیامک)</span>
+              <input id="set-sms-num" type="tel" dir="ltr" placeholder="0912xxxxxxx" class="min-h-11 rounded-md border border-outline px-3 py-2 font-mono text-mono-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface">شماره تماس تلفنی</span>
+              <input id="set-tel-num" type="tel" dir="ltr" placeholder="021xxxxxxxx" class="min-h-11 rounded-md border border-outline px-3 py-2 font-mono text-mono-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface">چت‌آیدی اعلان تلگرامی مدیر</span>
+              <input id="set-bot-chat" type="text" dir="ltr" placeholder="Chat ID" class="min-h-11 rounded-md border border-outline px-3 py-2 font-mono text-mono-md">
+            </label>
+            <button type="submit" class="w-full min-h-12 mt-2 rounded-md bg-primary text-on-primary font-label text-title-md cursor-pointer">ذخیره تنظیمات</button>
+            <span id="settings-saved-msg" hidden class="text-center font-label text-label-md text-on-success-container bg-success-container px-3 py-1.5 rounded">ذخیره شد!</span>
+          </form>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="a9fe858370cf1e87===../../uploads/img_1200-576acc.png|||4b8ea69748f7835e===../../uploads/img_1202-192f90.jpg|||8bac75c170f7a344===../../uploads/img_1201-22b5b9.jpg">
+    (function () {
+      const STORAGE_KEY = 'tajen_panel_db_v1';
+      const ALLOWED_ADMIN_EMAIL = 'amiryosefi292@gmail.com';
+      let adminAuthToken = '';
+
+      function loadDB() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return {
+          platforms: {
+            telegram: { id: 'telegram', name: 'تلگرام', active: true, customLogo: '' },
+            rubika: { id: 'rubika', name: 'روبیکا', active: true, customLogo: 'https://lh3.googleusercontent.com/aida/ALJJyrChr-SsDNUUNinWjqtjmR-1XWF-RRPIuTNEu_YxvE7QBInOv915On0ZmY_5qPdHGGNiaO7CMe85IUYwlNi_MHbBbBITy2RWMIotieW1HHhMvtDwM3gPRVKKFHE9lvIu5UaMzzg5K0i0MWwy9NaBQ2FvI76XbvUYGjxnSDAIS_K_BlAy_XDqVznZHY1x6yFMwGQZoxYMsFunOgeuZTimG1b9diZc-d-ugauvFFhB6b2fYVJh9w6sld65Rxw' },
+            eitaa: { id: 'eitaa', name: 'ایتا', active: true, customLogo: 'https://lh3.googleusercontent.com/aida/ALJJyrAH2SHbJEJHLJ07BNuRzwDz9J3ZykW3R_LdL7GtWMvE48cXE42ZLDHFx8pdI2MhJ26IguThxtV1ylhWsdkj2OuwpwHSOLv2nyYQe_9T6B3hUdWZrLUpsqvFHry3GPqMdx92pJvsiH36k9GtJ0dCkpa38zw27NFA0gUp1WwCvrJeDTKeNKnaMf1b9gy2Q3-3TL-bMGJuKAkifO9b6vpdujBNApDqDeJFB_aiTkf2RxIUflZ0xnu96llTOk8' },
+            bale: { id: 'bale', name: 'بله', active: true, customLogo: 'https://lh3.googleusercontent.com/aida/ALJJyrCISMImMomjlnT5rbBoPmEqadpzU5xzrgXaiky6iJ1-t8LVSqBKSss2lvzASdAECRNfn7Efm0uSmajUITJLKcu9QSe9xVscMp45imXylHgROkpn8txFEqAGwn13VALMH1Y85l_4WHLjHEXoh-R9-Cet9vH0gPhaewymVW6L3HD-gfhnEZxCYzXLSQGB3A1Ev_IQ6EmpxctkyRmKb5BMs7hNTzHnPK2WEXquqpjD6mr3gBU1qCZLIXhuQQ' }
+          },
+          services: {
+            telegram: {
+              real_member: { name: 'ممبر واقعی', active: true, available: true, unit: 1000, pricePerUnit: 69000, min: 100, max: 50000, packages: [500, 1000, 2000, 5000] },
+              fake_member: { name: 'ممبر فیک', active: true, available: true, unit: 1000, pricePerUnit: 35000, min: 100, max: 100000, packages: [500, 1000, 3000, 5000] },
+              post_view: { name: 'سین پست', active: true, available: true, unit: 1000, pricePerUnit: 18000, min: 200, max: 100000, packages: [200, 500, 1000, 2000] },
+              post_reaction: { name: 'ریاکشن پست', active: true, available: true, unit: 100, pricePerUnit: 12000, min: 50, max: 20000, packages: [100, 250, 500, 1000] }
+            },
+            rubika: {
+              real_member: { name: 'ممبر واقعی', active: true, available: true, unit: 1000, pricePerUnit: 75000, min: 100, max: 30000, packages: [500, 1000, 2000, 5000] },
+              fake_member: { name: 'ممبر فیک', active: true, available: true, unit: 1000, pricePerUnit: 38000, min: 100, max: 50000, packages: [500, 1000, 2000, 5000] },
+              post_view: { name: 'سین پست', active: true, available: true, unit: 1000, pricePerUnit: 20000, min: 200, max: 50000, packages: [200, 500, 1000, 2000] },
+              post_reaction: { name: 'ریاکشن پست', active: true, available: true, unit: 100, pricePerUnit: 14000, min: 50, max: 10000, packages: [100, 250, 500, 1000] }
+            },
+            eitaa: {
+              real_member: { name: 'ممبر واقعی', active: true, available: true, unit: 1000, pricePerUnit: 72000, min: 100, max: 30000, packages: [500, 1000, 2000, 5000] },
+              fake_member: { name: 'ممبر فیک', active: true, available: true, unit: 1000, pricePerUnit: 36000, min: 100, max: 50000, packages: [500, 1000, 2000, 5000] },
+              post_view: { name: 'سین پست', active: true, available: true, unit: 1000, pricePerUnit: 19000, min: 200, max: 50000, packages: [200, 500, 1000, 2000] },
+              post_reaction: { name: 'ریاکشن پست', active: true, available: true, unit: 100, pricePerUnit: 13000, min: 50, max: 10000, packages: [100, 250, 500, 1000] }
+            },
+            bale: {
+              real_member: { name: 'ممبر واقعی', active: true, available: true, unit: 1000, pricePerUnit: 74000, min: 100, max: 25000, packages: [500, 1000, 2000, 5000] },
+              fake_member: { name: 'ممبر فیک', active: true, available: true, unit: 1000, pricePerUnit: 39000, min: 100, max: 40000, packages: [500, 1000, 2000, 5000] },
+              post_view: { name: 'سین پست', active: true, available: true, unit: 1000, pricePerUnit: 21000, min: 200, max: 40000, packages: [200, 500, 1000, 2000] },
+              post_reaction: { name: 'ریاکشن پست', active: true, available: true, unit: 100, pricePerUnit: 15000, min: 50, max: 10000, packages: [100, 250, 500, 1000] }
+            }
+          },
+          orders: [
+            { id: 'TJ-10482', customerName: 'سارا کریمی', phone: '09120001122', platform: 'تلگرام', service: 'ممبر واقعی', reaction: '', qty: 1000, channelLink: 'https://t.me/tajen_demo', postLink: '', link: 'https://t.me/tajen_demo', amount: 69000, date: '۱۴۰۵/۱۰/۰۷ - ۱۴:۲۰', paymentStatus: 'پرداخت موفق', orderStatus: 'در حال بررسی', isNew: true }
+          ],
+          support: { telegramId: '', smsNumber: '', phoneNumber: '', botChatId: '' },
+          cart: []
+        };
+      }
+
+      function saveDB(db) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+      }
+
+      function formatNum(n) { return Number(n || 0).toLocaleString('fa-IR'); }
+
+      let db = loadDB();
+      let orderFilter = 'all';
+      let orderSearch = '';
+
+      function switchTab(tab) {
+        ['dashboard', 'platforms', 'orders', 'settings'].forEach(t => {
+          document.getElementById(`tab-${t}`).hidden = t !== tab;
+        });
+        document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+          const isAct = btn.getAttribute('data-admin-tab') === tab;
+          btn.className = `admin-tab-btn min-h-10 px-2 py-1.5 rounded-md font-label text-label-md cursor-pointer ${
+            isAct ? 'bg-navy-primary text-pure-white' : 'bg-soft-white text-on-surface'
+          }`;
+        });
+        renderAll();
+      }
+
+      function renderDashboard() {
+        const orders = db.orders || [];
+        document.getElementById('stat-total-orders').textContent = formatNum(orders.length);
+        document.getElementById('stat-today-orders').textContent = formatNum(orders.filter(o => (o.date || '').includes('۱۴۰۵/۱۰/۰۷')).length);
+        document.getElementById('stat-pending-orders').textContent = formatNum(orders.filter(o => o.orderStatus === 'در حال بررسی' || o.orderStatus === 'در حال تکمیل').length);
+        document.getElementById('stat-completed-orders').textContent = formatNum(orders.filter(o => o.orderStatus === 'تکمیل شده').length);
+        const rev = orders.filter(o => o.paymentStatus === 'پرداخت موفق').reduce((s, o) => s + Number(o.amount || 0), 0);
+        document.getElementById('stat-total-revenue').textContent = `${formatNum(rev)} تومان`;
+
+        const list = document.getElementById('dashboard-recent-orders');
+        list.innerHTML = '';
+        orders.slice(0, 4).forEach(o => {
+          const card = document.createElement('div');
+          card.className = 'bg-soft-white border border-outline-variant rounded-md p-gutter-sm flex flex-col gap-1';
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono text-label-md text-navy-primary" dir="ltr">${o.id}</span>
+                ${o.isNew || o.orderStatus === 'در حال بررسی' ? '<span class="px-1.5 py-0.5 rounded bg-accent-gold text-on-accent-gold text-label-sm">جدید</span>' : ''}
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-surface border border-outline-variant text-label-sm">${o.orderStatus}</span>
+            </div>
+            <div class="flex items-center justify-between text-label-md text-on-surface-variant">
+              <span>${o.platform} — ${o.service}</span>
+              <span class="font-label text-navy-primary tabular-nums">${formatNum(o.amount)} تومان</span>
+            </div>
+          `;
+          list.appendChild(card);
+        });
+      }
+
+      function renderPlatformsAndPricing() {
+        const platGrid = document.getElementById('admin-platform-toggles');
+        platGrid.innerHTML = '';
+        Object.values(db.platforms).forEach(p => {
+          const box = document.createElement('div');
+          box.className = 'bg-soft-white border border-outline-variant rounded-md p-gutter-sm flex flex-col gap-gutter-sm';
+          box.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <div class="w-10 h-10 rounded bg-navy-primary flex items-center justify-center overflow-hidden shrink-0">
+                  ${p.customLogo ? `<img src="${p.customLogo}" alt="${p.name}" class="w-8 h-8 object-contain">` : '<span class="text-label-sm text-muted-slate">لوگو</span>'}
+                </div>
+                <input type="text" value="${p.name}" data-rename-plat="${p.id}" aria-label="نام ${p.id}" class="w-28 rounded border border-outline bg-surface px-2 py-1 font-title text-label-lg text-navy-primary">
+              </div>
+              <button type="button" data-toggle-plat="${p.id}" class="px-3 py-1.5 rounded text-label-sm cursor-pointer ${p.active ? 'bg-success-container text-on-success-container' : 'bg-error-container text-on-error-container'}">
+                ${p.active ? 'فعال' : 'غیرفعال'}
+              </button>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1 border-t border-outline-variant">
+              <label class="px-2.5 py-1 rounded bg-surface border border-outline-variant font-label text-label-sm text-navy-primary cursor-pointer">
+                <span>${p.customLogo ? 'تغییر فایل لوگو' : 'آپلود لوگوی رسمی'}</span>
+                <input type="file" accept="image/*" data-upload-logo="${p.id}" class="hidden">
+              </label>
+              ${p.customLogo ? `<button type="button" data-clear-logo="${p.id}" class="font-label text-label-sm text-error cursor-pointer">حذف لوگو</button>` : ''}
+            </div>
+          `;
+          platGrid.appendChild(box);
+        });
+
+        platGrid.querySelectorAll('[data-rename-plat]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const id = inp.getAttribute('data-rename-plat');
+            const val = inp.value.trim();
+            if (val) {
+              db.platforms[id].name = val;
+              saveDB(db);
+            }
+          });
+        });
+
+        platGrid.querySelectorAll('[data-toggle-plat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-toggle-plat');
+            db.platforms[id].active = !db.platforms[id].active;
+            saveDB(db);
+            renderPlatformsAndPricing();
+          });
+        });
+
+        platGrid.querySelectorAll('[data-upload-logo]').forEach(inp => {
+          inp.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const id = inp.getAttribute('data-upload-logo');
+            const reader = new FileReader();
+            reader.onload = () => {
+              db.platforms[id].customLogo = reader.result;
+              saveDB(db);
+              renderPlatformsAndPricing();
+            };
+            reader.readAsDataURL(file);
+          });
+        });
+
+        platGrid.querySelectorAll('[data-clear-logo]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            db.platforms[btn.getAttribute('data-clear-logo')].customLogo = '';
+            saveDB(db);
+            renderPlatformsAndPricing();
+          });
+        });
+
+        const selPlat = document.getElementById('admin-pricing-platform-select').value;
+        const editor = document.getElementById('admin-services-editor');
+        editor.innerHTML = '';
+        Object.entries(db.services[selPlat]).forEach(([svcKey, svc]) => {
+          const card = document.createElement('div');
+          card.className = 'bg-soft-white border border-outline-variant rounded-md p-gutter-sm flex flex-col gap-gutter-sm';
+          card.innerHTML = `
+            <div class="flex items-center justify-between border-b border-outline-variant pb-1">
+              <span class="font-title text-label-lg text-navy-primary">${svc.name}</span>
+              <div class="flex items-center gap-1">
+                <button type="button" data-svc-active="${svcKey}" class="px-2 py-0.5 rounded text-label-sm cursor-pointer ${svc.active ? 'bg-success-container text-on-success-container' : 'bg-error-container text-on-error-container'}">${svc.active ? 'فعال' : 'غیرفعال'}</button>
+                <button type="button" data-svc-avail="${svcKey}" class="px-2 py-0.5 rounded text-label-sm cursor-pointer ${svc.available ? 'bg-navy-primary text-pure-white' : 'bg-warning-container text-on-warning-container'}">${svc.available ? 'موجود' : 'ناموجود'}</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <label class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm">واحد</span>
+                <select data-svc-unit="${svcKey}" class="rounded border border-outline px-2 py-1 text-label-md">
+                  <option value="100" ${svc.unit === 100 ? 'selected' : ''}>۱۰۰ عدد</option>
+                  <option value="1000" ${svc.unit === 1000 ? 'selected' : ''}>۱۰۰۰ عدد</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm">قیمت (تومان)</span>
+                <input type="number" dir="ltr" data-svc-price="${svcKey}" value="${svc.pricePerUnit}" class="rounded border border-outline px-2 py-1 font-mono text-label-md">
+              </label>
+              <label class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm">حداقل</span>
+                <input type="number" dir="ltr" data-svc-min="${svcKey}" value="${svc.min}" class="rounded border border-outline px-2 py-1 font-mono text-label-md">
+              </label>
+              <label class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm">حداکثر</span>
+                <input type="number" dir="ltr" data-svc-max="${svcKey}" value="${svc.max}" class="rounded border border-outline px-2 py-1 font-mono text-label-md">
+              </label>
+            </div>
+          `;
+          editor.appendChild(card);
+        });
+
+        editor.querySelectorAll('[data-svc-active]').forEach(b => b.addEventListener('click', () => {
+          const k = b.getAttribute('data-svc-active');
+          db.services[selPlat][k].active = !db.services[selPlat][k].active;
+          saveDB(db);
+          renderPlatformsAndPricing();
+        }));
+        editor.querySelectorAll('[data-svc-avail]').forEach(b => b.addEventListener('click', () => {
+          const k = b.getAttribute('data-svc-avail');
+          db.services[selPlat][k].available = !db.services[selPlat][k].available;
+          saveDB(db);
+          renderPlatformsAndPricing();
+        }));
+        editor.querySelectorAll('[data-svc-unit]').forEach(el => el.addEventListener('change', () => {
+          db.services[selPlat][el.getAttribute('data-svc-unit')].unit = Number(el.value);
+          saveDB(db);
+        }));
+        editor.querySelectorAll('[data-svc-price]').forEach(el => el.addEventListener('change', () => {
+          db.services[selPlat][el.getAttribute('data-svc-price')].pricePerUnit = Number(el.value);
+          saveDB(db);
+        }));
+        editor.querySelectorAll('[data-svc-min]').forEach(el => el.addEventListener('change', () => {
+          db.services[selPlat][el.getAttribute('data-svc-min')].min = Number(el.value);
+          saveDB(db);
+        }));
+        editor.querySelectorAll('[data-svc-max]').forEach(el => el.addEventListener('change', () => {
+          db.services[selPlat][el.getAttribute('data-svc-max')].max = Number(el.value);
+          saveDB(db);
+        }));
+      }
+
+      function renderOrders() {
+        document.querySelectorAll('.order-filter-btn').forEach(btn => {
+          const act = btn.getAttribute('data-order-filter') === orderFilter;
+          btn.className = `order-filter-btn py-2 px-1 rounded font-label text-label-sm cursor-pointer ${
+            act ? 'bg-navy-primary text-pure-white' : 'bg-soft-white text-on-surface border border-outline-variant'
+          }`;
+        });
+
+        const list = document.getElementById('admin-orders-list');
+        list.innerHTML = '';
+
+        const filtered = (db.orders || []).filter(o => {
+          const matchFilter = orderFilter === 'all' || o.orderStatus === orderFilter;
+          const matchSearch = !orderSearch || (o.id || '').toUpperCase().includes(orderSearch.toUpperCase());
+          return matchFilter && matchSearch;
+        });
+
+        if (filtered.length === 0) {
+          list.innerHTML = '<div class="bg-surface border border-outline-variant rounded-lg p-gutter-lg text-center font-body text-body-md text-on-surface-variant">سفارشی با این فیلتر یافت نشد.</div>';
+          return;
+        }
+
+        const statuses = ['در حال بررسی', 'در حال تکمیل', 'تکمیل شده'];
+
+        filtered.forEach(o => {
+          const origIdx = db.orders.indexOf(o);
+          const channelUrl = o.channelLink || (!o.postLink ? o.link : '');
+          const postUrl = o.postLink || '';
+          const activeUrl = postUrl || channelUrl || o.link || '';
+
+          const statusBtns = statuses.map(s => {
+            const active = o.orderStatus === s;
+            return `<button type="button" data-set-status="${origIdx}" data-val="${s}" class="py-2 px-1 rounded font-label text-label-sm border cursor-pointer ${
+              active ? 'bg-navy-primary text-pure-white border-navy-primary' : 'bg-soft-white text-on-surface border-outline-variant'
+            }">${s}</button>`;
+          }).join('');
+
+          const card = document.createElement('article');
+          card.className = `bg-surface border ${o.isNew || o.orderStatus === 'در حال بررسی' ? 'border-accent-gold' : 'border-outline-variant'} rounded-lg p-gutter-md flex flex-col gap-gutter-sm`;
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 border-b border-outline-variant pb-2">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-title-md text-navy-primary" dir="ltr">${o.id}</span>
+                ${o.isNew || o.orderStatus === 'در حال بررسی' ? '<span class="px-2 py-0.5 rounded-full bg-accent-gold text-on-accent-gold font-label text-label-sm">سفارش جدید</span>' : ''}
+              </div>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">${o.date}</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 text-label-md">
+              <div><span class="text-on-surface-variant">پلتفرم: </span><span class="font-title text-navy-primary">${o.platform}</span></div>
+              <div><span class="text-on-surface-variant">خدمت: </span><span class="font-title text-navy-primary">${o.service}</span></div>
+              <div><span class="text-on-surface-variant">تعداد: </span><span class="font-label text-navy-primary tabular-nums">${formatNum(o.qty)}</span></div>
+              <div><span class="text-on-surface-variant">مبلغ: </span><span class="font-label text-navy-primary tabular-nums">${formatNum(o.amount)} تومان</span></div>
+              ${o.reaction ? `<div class="col-span-2"><span class="text-on-surface-variant">ریاکشن: </span><span class="font-label text-navy-primary">${o.reaction}</span></div>` : ''}
+            </div>
+
+            <div class="bg-soft-white rounded p-2 flex flex-col gap-1">
+              ${channelUrl ? `<div class="flex flex-col"><span class="text-label-sm text-on-surface-variant">لینک کانال/گروه:</span><span class="font-mono text-label-sm text-navy-primary break-all" dir="ltr">${channelUrl}</span></div>` : ''}
+              ${postUrl ? `<div class="flex flex-col"><span class="text-label-sm text-on-surface-variant">لینک پست:</span><span class="font-mono text-label-sm text-navy-primary break-all" dir="ltr">${postUrl}</span></div>` : ''}
+              <div class="flex items-center gap-2 pt-1">
+                ${activeUrl ? `<button type="button" data-copy-link="${activeUrl}" class="px-2.5 py-1 rounded bg-surface border border-outline-variant font-label text-label-sm text-navy-primary cursor-pointer">کپی لینک</button>` : ''}
+                ${activeUrl ? `<a href="${activeUrl}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded bg-surface border border-outline-variant font-label text-label-sm text-navy-primary">باز کردن لینک</a>` : ''}
+                <button type="button" data-toggle-details="${origIdx}" class="mr-auto font-label text-label-sm text-navy-primary underline cursor-pointer">جزئیات کامل</button>
+              </div>
+            </div>
+
+            <div id="order-details-${origIdx}" hidden class="bg-navy-primary text-pure-white rounded p-2.5 text-label-md flex flex-col gap-1">
+              <span>نام مشتری: ${o.customerName || 'مهمان'}</span>
+              <span dir="ltr" class="text-right">موبایل: ${o.phone || '-'}</span>
+              <span>وضعیت پرداخت: ${o.paymentStatus}</span>
+              ${o.refId ? `<span dir="ltr" class="text-right font-mono text-accent-gold">RefID زرین‌پال: ${o.refId}</span>` : ''}
+              <span>حالت درگاه: ${o.gatewayMode === 'production' ? 'درگاه واقعی' : 'آزمایشی (Sandbox)'}</span>
+            </div>
+
+            <div class="flex flex-col gap-1 pt-1">
+              <span class="font-label text-label-sm text-on-surface-variant">تغییر وضعیت سفارش (با یک کلیک):</span>
+              <div class="grid grid-cols-3 gap-1">${statusBtns}</div>
+            </div>
+          `;
+          list.appendChild(card);
+        });
+
+        list.querySelectorAll('[data-set-status]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-set-status'));
+            const val = btn.getAttribute('data-val');
+            db.orders[idx].orderStatus = val;
+            db.orders[idx].isNew = val === 'در حال بررسی';
+            saveDB(db);
+            renderOrders();
+            renderDashboard();
+          });
+        });
+
+        list.querySelectorAll('[data-copy-link]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const url = btn.getAttribute('data-copy-link');
+            if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+            const prev = btn.textContent;
+            btn.textContent = 'کپی شد!';
+            setTimeout(() => { btn.textContent = prev; }, 1500);
+          });
+        });
+
+        list.querySelectorAll('[data-toggle-details]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = btn.getAttribute('data-toggle-details');
+            const el = document.getElementById(`order-details-${idx}`);
+            el.hidden = !el.hidden;
+          });
+        });
+      }
+
+      function renderSettings() {
+        const sup = db.support || {};
+        document.getElementById('set-tg-id').value = sup.telegramId || '';
+        document.getElementById('set-sms-num').value = sup.smsNumber || '';
+        document.getElementById('set-tel-num').value = sup.phoneNumber || '';
+        document.getElementById('set-bot-chat').value = sup.botChatId || '';
+      }
+
+      function renderAll() {
+        db = loadDB();
+        renderDashboard();
+        renderPlatformsAndPricing();
+        renderOrders();
+        renderSettings();
+      }
+
+      document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('admin-email-input').value.trim().toLowerCase();
+        const password = document.getElementById('admin-pass-input').value;
+        const errBox = document.getElementById('admin-login-error');
+
+        if (email !== ALLOWED_ADMIN_EMAIL) {
+          errBox.textContent = 'دسترسی غیرمجاز: فقط ایمیل amiryosefi292@gmail.com مجاز به مشاهده پنل مدیریت است.';
+          errBox.hidden = false;
+          return;
+        }
+
+        try {
+          const res = await fetch('/api/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+          });
+          if (res.status === 404) throw new Error('STATIC_PREVIEW');
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            errBox.textContent = data.error || 'ایمیل یا رمز عبور نامعتبر است.';
+            errBox.hidden = false;
+            return;
+          }
+          adminAuthToken = data.token || '';
+        } catch (err) {
+          if (password !== 'amir.1388') {
+            errBox.textContent = !password ? 'رمز عبور را وارد کنید.' : 'رمز عبور مدیر نامعتبر است.';
+            errBox.hidden = false;
+            return;
+          }
+        }
+
+        errBox.hidden = true;
+        document.getElementById('admin-login-view').hidden = true;
+        document.getElementById('admin-app-view').hidden = false;
+        switchTab('dashboard');
+      });
+
+      document.getElementById('admin-logout-btn').addEventListener('click', () => {
+        adminAuthToken = '';
+        document.getElementById('admin-pass-input').value = '';
+        document.getElementById('admin-app-view').hidden = true;
+        document.getElementById('admin-login-view').hidden = false;
+      });
+
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-admin-tab')));
+      });
+
+      document.getElementById('goto-all-orders-btn').addEventListener('click', () => switchTab('orders'));
+      document.getElementById('orders-search-input').addEventListener('input', (e) => {
+        orderSearch = e.target.value.trim();
+        renderOrders();
+      });
+      document.querySelectorAll('.order-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          orderFilter = btn.getAttribute('data-order-filter');
+          renderOrders();
+        });
+      });
+
+      document.getElementById('admin-pricing-platform-select').addEventListener('change', renderPlatformsAndPricing);
+
+      document.getElementById('admin-settings-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        db.support = {
+          telegramId: document.getElementById('set-tg-id').value.trim(),
+          smsNumber: document.getElementById('set-sms-num').value.trim(),
+          phoneNumber: document.getElementById('set-tel-num').value.trim(),
+          botChatId: document.getElementById('set-bot-chat').value.trim()
+        };
+        saveDB(db);
+        const msg = document.getElementById('settings-saved-msg');
+        msg.hidden = false;
+        setTimeout(() => { msg.hidden = true; }, 2500);
+      });
+    })();
+  </script>
+
+
+</body></html>

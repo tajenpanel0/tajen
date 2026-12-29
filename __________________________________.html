@@ -1,0 +1,933 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل مجازی تاجن (TAJEN) — نسخه موبایل</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1edd967ee3d9d074===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-primary': '#101B35',
+        'on-navy-primary': '#FFFFFF',
+        'navy-card': '#1B2945',
+        'on-navy-card': '#FFFFFF',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#101B35',
+        'soft-white': '#F4F6FA',
+        'on-soft-white': '#101B35',
+        'muted-slate': '#AAB4C5',
+        'primary': '#101B35',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B2945',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#25304B',
+        'on-secondary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#101B35',
+        'surface-container-low': '#F4F6FA',
+        'surface-container': '#EFF1F5',
+        'surface-container-high': '#E0E3E6',
+        'on-surface-variant': '#535E7B',
+        'outline': '#C4C7CA',
+        'outline-variant': '#E0E3E6',
+        'navy-outline': '#25304B',
+        'accent-gold': '#D4AF37',
+        'on-accent-gold': '#101B35',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '52px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-soft-white text-on-surface font-body overflow-x-hidden">
+  <!-- Centered Mobile-First App Shell (390px base, max-w-md on desktop) -->
+  <div class="max-w-md mx-auto min-h-screen bg-surface border-x border-outline-variant flex flex-col pb-24 relative">
+
+    <!-- Top App Header -->
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="../tajen-home/TajenHome.html" class="flex items-center gap-gutter-sm shrink-0">
+          <div class="w-10 h-10 rounded-md bg-navy-primary flex items-center justify-center shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 17L5.5 7L10 11.5L12 5L14 11.5L18.5 7L21 17H3Z" stroke="#D4AF37" stroke-width="1.8" stroke-linejoin="round"></path>
+              <path d="M4.5 19.5H19.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-navy-primary leading-tight" data-design-text-token="title-md">پنل مجازی تاجن</span>
+            <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">TAJEN</span>
+          </div>
+        </a>
+
+        <button type="button" id="open-cart-btn" class="inline-flex items-center gap-gutter-xs px-3 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md active:scale-95 transition-transform duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_cart</span>
+          <span data-design-text-token="label-md">سبد خرید</span>
+          <span id="header-cart-count" class="inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-accent-gold text-on-accent-gold text-label-sm tabular-nums">۰</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 flex flex-col">
+
+      <!-- Top Auto-Advancing Banner Slider (5s interval) -->
+      <section class="bg-surface px-gutter-md pt-gutter-md" aria-label="بنرهای تبلیغاتی خدمات تاجن">
+        <div id="hero-banner-slider" class="relative w-full aspect-video rounded-lg overflow-hidden border border-outline-variant bg-soft-white">
+          <button type="button" data-slide-idx="0" data-slide-platform="rubika" class="hero-slide absolute inset-0 w-full h-full opacity-100 transition-opacity duration-500 cursor-pointer" aria-label="بنر خدمات روبیکا">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDn92KgmZB0437M3GX5L6349obXn_ep1WP4pCT1MwN9rJLYyjO1SFEfR5rIdgD_SDxzrYCTQXb2k2X0OxppF_dNiRemppM0x7-3SmcoNJrWt02lEr2qLU1hQYC8Qyth8wfupN_UyEcIG9j0Qca8SZtCKo7xl3l4w2gXkxaZb1veDOlbItTK5wPF_phe1gisuZQwfAp0RJQwvKA-csGCSkzpoxGK0BVKUCs4-nw9KwpkdAcrhr7kQxVH8Jw" alt="ممبر واقعی و فیک روبیکا" class="w-full h-full object-cover" data-stitch-original-src="04bd3ce9b0698f20===../../uploads/img_1197-3850aa.jpg">
+          </button>
+          <button type="button" data-slide-idx="1" data-slide-platform="eitaa" class="hero-slide absolute inset-0 w-full h-full opacity-0 pointer-events-none transition-opacity duration-500 cursor-pointer" aria-label="بنر خدمات ایتا">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAleavAwB8H0E7c522ljJ1OwJN7NE28Gzoyd9xJAbfIe6RroCmkbSVCq4tK0QLIVj2PKV8GdL6qQNrgLKv0JRWNw3yIu11I5rWrj0ZQLzMbiT60CoEJ1zEZdGu88Y9OXUtnWuygN-gCeYYsTIn-Fk3unIyVWDB3yRnnUFVr1iqODgVLLNdSIbgkqfARoN4UNupajV6iGMLFX2LEtJJTvlZ0fZcioEBFf8WOVkHlo0k8Ed262hJ7UGdzcsc" alt="ممبر واقعی و فیک ایتا" class="w-full h-full object-cover" data-stitch-original-src="c41957122b0fce1a===../../uploads/b92d1a3c-2674-417d-ac05-893335111fba-30f602.png">
+          </button>
+          <button type="button" data-slide-idx="2" data-slide-platform="bale" class="hero-slide absolute inset-0 w-full h-full opacity-0 pointer-events-none transition-opacity duration-500 cursor-pointer" aria-label="بنر خدمات بله">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBKYLYYpzf2bx7UiOOydj5foZd91CLN_qu9gNZWf1z07YPFj31-ea-A8w3TpnuHkfUqLfYbdPYL4dJpcutUnHpK1IW4siMJUhdyKCQHMr2cSW1oCdF5bNywXXpVbxc061D9Z1RDSsZg_uYsjr-r2Yiu6AU19BIlOVgg0K_4y0F48ngT0mhLFSa0goy0FMbJkh1h61FDqj3dgh8WNVZPXlU4i5UirR-jQB6Q2swdW4_Qd9lhRH2lH6QJZTs" alt="ممبر واقعی و فیک بله" class="w-full h-full object-cover" data-stitch-original-src="91f5a2b28f128100===../../uploads/img_1196-78dab5.jpg">
+          </button>
+
+          <!-- Slide Dots -->
+          <div class="absolute bottom-2 inset-x-0 flex items-center justify-center gap-1.5 z-10">
+            <button type="button" data-dot-idx="0" aria-label="اسلاید ۱" class="hero-dot w-5 h-2 rounded-full bg-navy-primary transition-all cursor-pointer"></button>
+            <button type="button" data-dot-idx="1" aria-label="اسلاید ۲" class="hero-dot w-2 h-2 rounded-full bg-surface/80 border border-outline transition-all cursor-pointer"></button>
+            <button type="button" data-dot-idx="2" aria-label="اسلاید ۳" class="hero-dot w-2 h-2 rounded-full bg-surface/80 border border-outline transition-all cursor-pointer"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compact Mobile Hero -->
+      <section class="bg-surface px-gutter-md py-gutter-lg flex flex-col gap-gutter-md border-b border-outline-variant">
+        <div class="inline-flex items-center gap-gutter-xs self-start px-3 py-1 rounded-full bg-soft-white border border-outline-variant text-navy-primary font-label text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+          <span data-design-text-token="label-sm">تحویل آنی و خودکار</span>
+        </div>
+        <h1 class="font-display text-display-lg-mobile text-navy-primary text-balance" data-design-text-token="display-lg-mobile">
+          خدمات حرفه‌ای شبکه‌های اجتماعی تاجن
+        </h1>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          سفارش ممبر واقعی، ممبر فیک، سین و ریاکشن پست با محاسبه خودکار قیمت و پرداخت امن بانکی.
+        </p>
+      </section>
+
+      <!-- 4 Platform Cards (2 columns x 2 rows) -->
+      <section id="platforms" class="bg-navy-primary text-on-navy-primary px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-title-lg text-pure-white" data-design-text-token="title-lg">انتخاب پلتفرم</h2>
+          <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">برای مشاهده خدمات لمس کنید</span>
+        </div>
+
+        <div id="platform-cards-grid" class="grid grid-cols-2 gap-gutter-md">
+          <!-- Rendered by JS: 4 equal cards in 2x2 grid -->
+        </div>
+      </section>
+
+      <!-- Service Order Builder -->
+      <section id="service-builder" class="bg-soft-white px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+        <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+          <!-- Selected Platform Header -->
+          <div class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <div id="builder-platform-logo" class="w-11 h-11 rounded-md bg-navy-primary flex items-center justify-center shrink-0 overflow-hidden"></div>
+              <div>
+                <h2 id="builder-platform-title" class="font-headline text-title-md text-navy-primary" data-design-text-token="title-md">خدمات تلگرام</h2>
+                <span id="builder-platform-status" class="font-label text-label-sm text-on-success-container bg-success-container px-2 py-0.5 rounded-full">فعال</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Service Tabs (2x2 touch-friendly grid) -->
+          <div role="tablist" aria-label="انواع خدمات" class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" data-service-tab="real_member" class="service-tab-btn min-h-12 px-gutter-sm py-2.5 rounded-md font-label text-label-lg text-center border active:scale-95 transition-transform cursor-pointer">ممبر واقعی</button>
+            <button type="button" data-service-tab="fake_member" class="service-tab-btn min-h-12 px-gutter-sm py-2.5 rounded-md font-label text-label-lg text-center border active:scale-95 transition-transform cursor-pointer">ممبر فیک</button>
+            <button type="button" data-service-tab="post_view" class="service-tab-btn min-h-12 px-gutter-sm py-2.5 rounded-md font-label text-label-lg text-center border active:scale-95 transition-transform cursor-pointer">سین پست</button>
+            <button type="button" data-service-tab="post_reaction" class="service-tab-btn min-h-12 px-gutter-sm py-2.5 rounded-md font-label text-label-lg text-center border active:scale-95 transition-transform cursor-pointer">ریاکشن پست</button>
+          </div>
+
+          <!-- Unavailable Notice -->
+          <div id="service-unavailable-box" hidden class="bg-error-container text-on-error-container rounded-md p-gutter-sm flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">error</span>
+            <span class="font-label text-label-md">این خدمت موقتاً توسط مدیریت غیرفعال است.</span>
+          </div>
+
+          <!-- Order Form -->
+          <form id="order-builder-form" class="flex flex-col gap-gutter-md">
+            <!-- Reaction Picker -->
+            <div id="reaction-picker-group" hidden class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface">انتخاب نوع ریاکشن</span>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <button type="button" data-reaction="❤️ قلب" class="reaction-btn min-h-11 py-2 px-gutter-sm rounded-md border font-label text-label-lg active:scale-95 transition-transform cursor-pointer">❤️ قلب</button>
+                <button type="button" data-reaction="😂 خنده" class="reaction-btn min-h-11 py-2 px-gutter-sm rounded-md border font-label text-label-lg active:scale-95 transition-transform cursor-pointer">😂 خنده</button>
+                <button type="button" data-reaction="👏 دست زدن" class="reaction-btn min-h-11 py-2 px-gutter-sm rounded-md border font-label text-label-lg active:scale-95 transition-transform cursor-pointer">👏 دست زدن</button>
+                <button type="button" data-reaction="🔥 آتش" class="reaction-btn min-h-11 py-2 px-gutter-sm rounded-md border font-label text-label-lg active:scale-95 transition-transform cursor-pointer">🔥 آتش</button>
+              </div>
+            </div>
+
+            <!-- Suggested Packages -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">بسته‌های پیشنهادی</span>
+                <span id="unit-rate-badge" class="font-label text-label-sm text-on-surface-variant tabular-nums">۶۹,۰۰۰ تومان / ۱,۰۰۰ عدد</span>
+              </div>
+              <div id="suggested-packages-grid" class="grid grid-cols-2 gap-gutter-sm"></div>
+            </div>
+
+            <!-- Custom Quantity -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface">تعداد دلخواه</span>
+              <input id="custom-qty-input" type="number" min="100" max="100000" value="1000" dir="ltr" class="w-full min-h-12 rounded-md border border-outline bg-surface px-gutter-md py-3 font-mono text-title-md text-on-surface focus:border-navy-primary focus:ring-2 focus:ring-navy-primary/20 outline-none tabular-nums">
+              <span id="min-max-hint" class="font-label text-label-sm text-on-surface-variant tabular-nums">حداقل: ۱۰۰ | حداکثر: ۵۰,۰۰۰</span>
+              <span id="qty-validation-msg" class="font-label text-label-sm text-error" hidden></span>
+            </label>
+
+            <!-- Live Price Box -->
+            <div class="bg-navy-primary text-pure-white rounded-md p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-lg text-muted-slate">مبلغ کل:</span>
+              <div class="flex items-center gap-gutter-xs">
+                <span id="calculated-price-display" class="font-headline text-headline-md text-accent-gold tabular-nums">۶۹,۰۰۰</span>
+                <span class="font-label text-label-md text-pure-white">تومان</span>
+              </div>
+            </div>
+
+            <!-- Target Link -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span id="target-link-label" class="font-label text-label-lg text-on-surface">لینک کانال یا گروه</span>
+              <input id="target-link-input" type="url" dir="ltr" required placeholder="https://t.me/your_channel" class="w-full min-h-12 rounded-md border border-outline bg-surface px-gutter-md py-3 font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:border-navy-primary focus:ring-2 focus:ring-navy-primary/20 outline-none">
+            </label>
+
+            <p id="add-feedback-msg" class="font-label text-label-md text-on-success-container bg-success-container px-3 py-2 rounded-md text-center" hidden>
+              سفارش به سبد خرید اضافه شد.
+            </p>
+
+            <button type="submit" id="add-to-cart-submit" class="w-full min-h-12 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-primary text-on-primary font-label text-title-md active:scale-95 transition-transform cursor-pointer">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_shopping_cart</span>
+              <span>افزودن به سبد خرید</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Mobile Bottom Navigation -->
+    <nav class="fixed bottom-0 inset-x-0 max-w-md mx-auto bg-surface border-t border-outline-variant z-30 h-16 grid grid-cols-3 items-center px-gutter-xs" aria-label="منوی اصلی موبایل">
+      <a href="../tajen-home/TajenHome.html" class="flex flex-col items-center justify-center gap-0.5 text-navy-primary font-label text-label-sm py-1">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span>خانه</span>
+      </a>
+      <button type="button" id="mobile-cart-nav-btn" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant font-label text-label-sm py-1 cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart</span>
+        <span>سبد خرید</span>
+      </button>
+      <a href="../tajen-tracking/TajenTracking.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant font-label text-label-sm py-1">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">manage_search</span>
+        <span>پیگیری</span>
+      </a>
+    </nav>
+
+    <!-- Floating Support Widget (Always Visible on Mobile) -->
+    <div class="fixed bottom-20 left-4 z-40 flex flex-col items-start gap-gutter-sm">
+      <div id="support-popup" hidden class="w-64 bg-surface border border-outline-variant rounded-lg p-gutter-md shadow-xl flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+          <span class="font-title text-title-md text-navy-primary">پشتیبانی تاجن</span>
+          <button type="button" id="close-support-btn" aria-label="بستن پشتیبانی" class="text-on-surface-variant cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <a id="support-tg-link" href="#" target="_blank" rel="noopener" class="min-h-11 flex items-center gap-gutter-sm px-gutter-md py-2 rounded-md bg-soft-white text-navy-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
+            <span>پشتیبانی تلگرام</span>
+          </a>
+          <a id="support-sms-link" href="#" class="min-h-11 flex items-center gap-gutter-sm px-gutter-md py-2 rounded-md bg-soft-white text-navy-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sms</span>
+            <span>ارسال پیامک</span>
+          </a>
+          <a id="support-tel-link" href="#" class="min-h-11 flex items-center gap-gutter-sm px-gutter-md py-2 rounded-md bg-soft-white text-navy-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+            <span>تماس تلفنی</span>
+          </a>
+        </div>
+        <p id="support-empty-notice" hidden class="font-label text-label-sm text-on-warning-container bg-warning-container px-2.5 py-1.5 rounded">
+          اطلاعات تماس هنوز در پنل مدیریت تنظیم نشده است.
+        </p>
+      </div>
+
+      <button type="button" id="toggle-support-btn" aria-label="پشتیبانی آنلاین" class="inline-flex items-center gap-gutter-xs px-gutter-md py-3 rounded-full bg-navy-primary text-pure-white border border-accent-gold shadow-lg active:scale-95 transition-transform cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg text-accent-gold" aria-hidden="true">support_agent</span>
+        <span class="font-label text-label-lg">پشتیبانی</span>
+      </button>
+    </div>
+
+    <!-- Mobile Cart & Checkout Sheet Modal -->
+    <div id="checkout-modal" hidden class="fixed inset-0 z-50 bg-navy-primary/70 flex items-end sm:items-center justify-center">
+      <div class="bg-surface border-t sm:border border-outline-variant rounded-t-xl sm:rounded-xl max-w-md w-full max-h-[90vh] overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+          <h3 class="font-headline text-title-lg text-navy-primary">سبد خرید و پرداخت</h3>
+          <button type="button" id="close-modal-btn" aria-label="بستن" class="w-10 h-10 rounded-full bg-soft-white flex items-center justify-center text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Step 1: Cart Review -->
+        <div id="modal-step-cart" class="flex flex-col gap-gutter-md">
+          <div id="modal-cart-list" class="flex flex-col gap-gutter-sm"></div>
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">نام و نام خانوادگی</span>
+              <input id="customer-name-input" type="text" placeholder="مثلاً: علی محمدی" class="min-h-11 rounded-md border border-outline px-gutter-md py-2 font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">شماره موبایل (برای پیگیری سفارش)</span>
+              <input id="customer-phone-input" type="tel" dir="ltr" placeholder="09123456789" class="min-h-11 rounded-md border border-outline px-gutter-md py-2 font-mono text-mono-md">
+            </label>
+          </div>
+          <div class="flex items-center justify-between bg-soft-white rounded-md p-gutter-md">
+            <span class="font-title text-title-md text-on-surface">مبلغ نهایی:</span>
+            <span id="modal-final-total" class="font-headline text-headline-md text-navy-primary tabular-nums">۰ تومان</span>
+          </div>
+          <button type="button" id="go-to-gateway-btn" class="w-full min-h-12 py-3 rounded-md bg-primary text-on-primary font-label text-title-md active:scale-95 transition-transform cursor-pointer">
+            تأیید و ورود به درگاه پرداخت
+          </button>
+        </div>
+
+        <!-- Step 2: Payment Gateway (Zarinpal) -->
+        <div id="modal-step-gateway" hidden class="flex flex-col gap-gutter-md text-center">
+          <div class="bg-navy-primary text-pure-white rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-center gap-2">
+              <span class="font-label text-label-md text-accent-gold">درگاه پرداخت امن زرین‌پال</span>
+              <span id="gateway-mode-badge" class="px-2 py-0.5 rounded bg-navy-card text-pure-white font-label text-label-sm">آزمایشی</span>
+            </div>
+            <span id="gateway-amount-display" class="font-headline text-headline-lg tabular-nums">۰ تومان</span>
+            <span class="font-body text-body-md text-muted-slate">پذیرنده: پنل مجازی تاجن — واحد: تومان (IRT)</span>
+          </div>
+          <p id="gateway-status-msg" hidden class="font-label text-label-sm text-on-warning-container bg-warning-container px-3 py-2 rounded text-right"></p>
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" id="zarinpal-pay-btn" class="w-full min-h-12 py-3 rounded-md bg-success text-on-success font-label text-label-lg cursor-pointer">
+              انتقال به درگاه پرداخت زرین‌پال
+            </button>
+            <button type="button" id="zarinpal-sandbox-test-btn" hidden class="w-full min-h-11 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">
+              تست پرداخت آزمایشی (پیش‌نمایش بدون سرور)
+            </button>
+            <button type="button" id="simulate-pay-fail" class="w-full min-h-11 py-2.5 rounded-md bg-soft-white border border-outline-variant text-on-surface font-label text-label-md cursor-pointer">
+              انصراف و بازگشت به سبد خرید
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Result / Payment Receipt -->
+        <div id="modal-step-result" hidden class="flex flex-col gap-gutter-md text-center py-gutter-sm">
+          <div id="result-icon-box" class="w-14 h-14 rounded-full mx-auto flex items-center justify-center"></div>
+          <h4 id="result-heading" class="font-headline text-title-lg"></h4>
+          <p id="result-message" class="font-body text-body-md text-on-surface-variant"></p>
+          <div id="result-order-code-box" hidden class="bg-soft-white border border-outline-variant rounded-md p-gutter-md flex flex-col gap-2 text-right">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant">کد سفارش:</span>
+              <span id="result-order-code" class="font-mono text-title-md text-navy-primary tabular-nums" dir="ltr"></span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant">کد پیگیری زرین‌پال:</span>
+              <span id="result-ref-id" class="font-mono text-title-md text-navy-primary tabular-nums" dir="ltr">-</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant">مبلغ تأییدشده:</span>
+              <span id="result-paid-amount" class="font-label text-label-lg text-navy-primary tabular-nums">-</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="../tajen-tracking/TajenTracking.html" class="w-full min-h-12 flex items-center justify-center rounded-md bg-primary text-on-primary font-label text-label-lg">پیگیری سفارش</a>
+            <button type="button" id="result-close-btn" class="w-full min-h-11 rounded-md bg-soft-white border border-outline-variant text-on-surface font-label text-label-lg cursor-pointer">بازگشت</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="a9fe858370cf1e87===../../uploads/img_1200-576acc.png|||4b8ea69748f7835e===../../uploads/img_1202-192f90.jpg|||8bac75c170f7a344===../../uploads/img_1201-22b5b9.jpg">
+    (function () {
+      const STORAGE_KEY = 'tajen_panel_db_v1';
+
+      // ONLY Telegram official logo is included inline; Rubika, Eitaa, and Bale are kept empty for admin upload
+      const TELEGRAM_SVG = `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#229ED9"/><path d="M17.2 7.4L15.1 17.3C14.9 18 14.5 18.2 13.9 17.8L10.6 15.4L9 16.9C8.8 17.1 8.7 17.2 8.3 17.2L8.5 13.9L14.6 8.4C14.9 8.1 14.5 8 14.1 8.3L6.6 13L3.4 12C2.7 11.8 2.7 11.3 3.6 10.9L16.1 6.1C16.7 5.9 17.3 6.3 17.2 7.4Z" fill="#FFFFFF"/></svg>`;
+
+      const DEFAULT_DB = {
+        platforms: {
+          telegram: { id: 'telegram', name: 'تلگرام', active: true, customLogo: '' },
+          rubika: { id: 'rubika', name: 'روبیکا', active: true, customLogo: 'https://lh3.googleusercontent.com/aida/ALJJyrChr-SsDNUUNinWjqtjmR-1XWF-RRPIuTNEu_YxvE7QBInOv915On0ZmY_5qPdHGGNiaO7CMe85IUYwlNi_MHbBbBITy2RWMIotieW1HHhMvtDwM3gPRVKKFHE9lvIu5UaMzzg5K0i0MWwy9NaBQ2FvI76XbvUYGjxnSDAIS_K_BlAy_XDqVznZHY1x6yFMwGQZoxYMsFunOgeuZTimG1b9diZc-d-ugauvFFhB6b2fYVJh9w6sld65Rxw' },
+          eitaa: { id: 'eitaa', name: 'ایتا', active: true, customLogo: 'https://lh3.googleusercontent.com/aida/ALJJyrAH2SHbJEJHLJ07BNuRzwDz9J3ZykW3R_LdL7GtWMvE48cXE42ZLDHFx8pdI2MhJ26IguThxtV1ylhWsdkj2OuwpwHSOLv2nyYQe_9T6B3hUdWZrLUpsqvFHry3GPqMdx92pJvsiH36k9GtJ0dCkpa38zw27NFA0gUp1WwCvrJeDTKeNKnaMf1b9gy2Q3-3TL-bMGJuKAkifO9b6vpdujBNApDqDeJFB_aiTkf2RxIUflZ0xnu96llTOk8' },
+          bale: { id: 'bale', name: 'بله', active: true, customLogo: 'https://lh3.googleusercontent.com/aida/ALJJyrCISMImMomjlnT5rbBoPmEqadpzU5xzrgXaiky6iJ1-t8LVSqBKSss2lvzASdAECRNfn7Efm0uSmajUITJLKcu9QSe9xVscMp45imXylHgROkpn8txFEqAGwn13VALMH1Y85l_4WHLjHEXoh-R9-Cet9vH0gPhaewymVW6L3HD-gfhnEZxCYzXLSQGB3A1Ev_IQ6EmpxctkyRmKb5BMs7hNTzHnPK2WEXquqpjD6mr3gBU1qCZLIXhuQQ' }
+        },
+        services: {
+          telegram: {
+            real_member: { name: 'ممبر واقعی', active: true, available: true, unit: 1000, pricePerUnit: 69000, min: 100, max: 50000, packages: [500, 1000, 2000, 5000] },
+            fake_member: { name: 'ممبر فیک', active: true, available: true, unit: 1000, pricePerUnit: 35000, min: 100, max: 100000, packages: [500, 1000, 3000, 5000] },
+            post_view: { name: 'سین پست', active: true, available: true, unit: 1000, pricePerUnit: 18000, min: 200, max: 100000, packages: [200, 500, 1000, 2000] },
+            post_reaction: { name: 'ریاکشن پست', active: true, available: true, unit: 100, pricePerUnit: 12000, min: 50, max: 20000, packages: [100, 250, 500, 1000] }
+          },
+          rubika: {
+            real_member: { name: 'ممبر واقعی', active: true, available: true, unit: 1000, pricePerUnit: 75000, min: 100, max: 30000, packages: [500, 1000, 2000, 5000] },
+            fake_member: { name: 'ممبر فیک', active: true, available: true, unit: 1000, pricePerUnit: 38000, min: 100, max: 50000, packages: [500, 1000, 2000, 5000] },
+            post_view: { name: 'سین پست', active: true, available: true, unit: 1000, pricePerUnit: 20000, min: 200, max: 50000, packages: [200, 500, 1000, 2000] },
+            post_reaction: { name: 'ریاکشن پست', active: true, available: true, unit: 100, pricePerUnit: 14000, min: 50, max: 10000, packages: [100, 250, 500, 1000] }
+          },
+          eitaa: {
+            real_member: { name: 'ممبر واقعی', active: true, available: true, unit: 1000, pricePerUnit: 72000, min: 100, max: 30000, packages: [500, 1000, 2000, 5000] },
+            fake_member: { name: 'ممبر فیک', active: true, available: true, unit: 1000, pricePerUnit: 36000, min: 100, max: 50000, packages: [500, 1000, 2000, 5000] },
+            post_view: { name: 'سین پست', active: true, available: true, unit: 1000, pricePerUnit: 19000, min: 200, max: 50000, packages: [200, 500, 1000, 2000] },
+            post_reaction: { name: 'ریاکشن پست', active: true, available: true, unit: 100, pricePerUnit: 13000, min: 50, max: 10000, packages: [100, 250, 500, 1000] }
+          },
+          bale: {
+            real_member: { name: 'ممبر واقعی', active: true, available: true, unit: 1000, pricePerUnit: 74000, min: 100, max: 25000, packages: [500, 1000, 2000, 5000] },
+            fake_member: { name: 'ممبر فیک', active: true, available: true, unit: 1000, pricePerUnit: 39000, min: 100, max: 40000, packages: [500, 1000, 2000, 5000] },
+            post_view: { name: 'سین پست', active: true, available: true, unit: 1000, pricePerUnit: 21000, min: 200, max: 40000, packages: [200, 500, 1000, 2000] },
+            post_reaction: { name: 'ریاکشن پست', active: true, available: true, unit: 100, pricePerUnit: 15000, min: 50, max: 10000, packages: [100, 250, 500, 1000] }
+          }
+        },
+        orders: [
+          { id: 'TJ-10482', customerName: 'سارا کریمی', phone: '09120001122', platform: 'تلگرام', service: 'ممبر واقعی', reaction: '', qty: 1000, channelLink: 'https://t.me/tajen_demo', postLink: '', link: 'https://t.me/tajen_demo', amount: 69000, date: '۱۴۰۵/۱۰/۰۷ - ۱۴:۲۰', paymentStatus: 'پرداخت موفق', orderStatus: 'در حال بررسی', isNew: true }
+        ],
+        support: { telegramId: '', smsNumber: '', phoneNumber: '', botChatId: '' },
+        cart: []
+      };
+
+      function loadDB() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed.platforms && parsed.platforms.rubika && !parsed.platforms.rubika.customLogo) {
+              parsed.platforms.rubika.customLogo = DEFAULT_DB.platforms.rubika.customLogo;
+            }
+            if (parsed.platforms && parsed.platforms.bale && !parsed.platforms.bale.customLogo) {
+              parsed.platforms.bale.customLogo = DEFAULT_DB.platforms.bale.customLogo;
+            }
+            if (parsed.platforms && parsed.platforms.eitaa && !parsed.platforms.eitaa.customLogo) {
+              parsed.platforms.eitaa.customLogo = DEFAULT_DB.platforms.eitaa.customLogo;
+            }
+            return parsed;
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_DB));
+      }
+
+      function saveDB(db) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+      }
+
+      function formatNum(n) {
+        return Number(n || 0).toLocaleString('fa-IR');
+      }
+
+      function getPlatformLogoHtml(plat) {
+        if (plat.customLogo) {
+          return `<img src="${plat.customLogo}" alt="لوگوی ${plat.name}" class="w-10 h-10 object-contain rounded">`;
+        }
+        if (plat.id === 'telegram') {
+          return TELEGRAM_SVG;
+        }
+        // Empty official logo slot for Rubika, Eitaa, Bale until admin uploads the official file
+        return `<div class="w-12 h-12 rounded-lg border border-dashed border-muted-slate flex items-center justify-center"><span class="font-label text-label-sm text-muted-slate">لوگو</span></div>`;
+      }
+
+      let db = loadDB();
+      let selectedPlatform = 'telegram';
+      let selectedService = 'real_member';
+      let selectedReaction = '❤️ قلب';
+
+      function renderPlatforms() {
+        const grid = document.getElementById('platform-cards-grid');
+        grid.innerHTML = '';
+        Object.values(db.platforms).forEach(plat => {
+          const isSelected = plat.id === selectedPlatform;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = !plat.active;
+          btn.className = `bg-navy-card text-on-navy-card border-2 ${isSelected ? 'border-accent-gold' : 'border-navy-outline'} rounded-lg p-gutter-md min-h-36 flex flex-col items-center justify-center gap-gutter-sm active:scale-95 transition-transform duration-state-change ${plat.active ? 'cursor-pointer' : 'opacity-50 cursor-not-allowed'}`;
+          btn.innerHTML = `
+            <div class="w-14 h-14 rounded-lg bg-navy-primary flex items-center justify-center shrink-0">
+              ${getPlatformLogoHtml(plat)}
+            </div>
+            <span class="font-title text-title-md text-pure-white">${plat.name}</span>
+          `;
+          btn.addEventListener('click', () => {
+            selectedPlatform = plat.id;
+            renderPlatforms();
+            renderBuilder();
+            document.getElementById('service-builder').scrollIntoView({ behavior: 'smooth' });
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderBuilder() {
+        const plat = db.platforms[selectedPlatform];
+        const svc = db.services[selectedPlatform][selectedService];
+
+        document.getElementById('builder-platform-logo').innerHTML = getPlatformLogoHtml(plat);
+        document.getElementById('builder-platform-title').textContent = `خدمات ${plat.name}`;
+        document.getElementById('builder-platform-status').textContent = plat.active ? 'فعال' : 'غیرفعال';
+
+        document.querySelectorAll('.service-tab-btn').forEach(btn => {
+          const active = btn.getAttribute('data-service-tab') === selectedService;
+          btn.className = `service-tab-btn min-h-12 px-gutter-sm py-2.5 rounded-md font-label text-label-lg text-center border active:scale-95 transition-transform cursor-pointer ${
+            active ? 'bg-navy-primary text-pure-white border-navy-primary' : 'bg-soft-white text-on-surface border-outline-variant'
+          }`;
+        });
+
+        const unavailable = !plat.active || !svc.active || !svc.available;
+        document.getElementById('service-unavailable-box').hidden = !unavailable;
+        document.getElementById('add-to-cart-submit').disabled = unavailable;
+        document.getElementById('add-to-cart-submit').classList.toggle('opacity-50', unavailable);
+
+        document.getElementById('reaction-picker-group').hidden = selectedService !== 'post_reaction';
+        document.querySelectorAll('.reaction-btn').forEach(btn => {
+          const isSel = btn.getAttribute('data-reaction') === selectedReaction;
+          btn.className = `reaction-btn min-h-11 py-2 px-gutter-sm rounded-md border font-label text-label-lg active:scale-95 transition-transform cursor-pointer ${
+            isSel ? 'bg-navy-primary text-pure-white border-navy-primary' : 'bg-soft-white text-on-surface border-outline-variant'
+          }`;
+        });
+
+        document.getElementById('unit-rate-badge').textContent = `${formatNum(svc.pricePerUnit)} تومان / ${formatNum(svc.unit)} عدد`;
+        document.getElementById('min-max-hint').textContent = `حداقل: ${formatNum(svc.min)} | حداکثر: ${formatNum(svc.max)}`;
+
+        const isPost = selectedService === 'post_view' || selectedService === 'post_reaction';
+        document.getElementById('target-link-label').textContent = isPost ? 'لینک پست' : 'لینک کانال یا گروه';
+        document.getElementById('target-link-input').placeholder = isPost ? 'https://t.me/your_channel/125' : 'https://t.me/your_channel';
+
+        const pkgGrid = document.getElementById('suggested-packages-grid');
+        pkgGrid.innerHTML = '';
+        const qtyInput = document.getElementById('custom-qty-input');
+        qtyInput.min = svc.min;
+        qtyInput.max = svc.max;
+        if (Number(qtyInput.value) < svc.min || Number(qtyInput.value) > svc.max) {
+          qtyInput.value = svc.packages[1] || svc.min;
+        }
+
+        svc.packages.forEach(pkgQty => {
+          const pkgPrice = Math.round((pkgQty / svc.unit) * svc.pricePerUnit);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'min-h-14 bg-soft-white border border-outline-variant rounded-md p-gutter-sm flex flex-col items-center justify-center gap-0.5 active:scale-95 transition-transform cursor-pointer';
+          btn.innerHTML = `
+            <span class="font-title text-label-lg text-navy-primary tabular-nums">${formatNum(pkgQty)} عدد</span>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums">${formatNum(pkgPrice)} تومان</span>
+          `;
+          btn.addEventListener('click', () => {
+            qtyInput.value = pkgQty;
+            updateCalculatedPrice();
+          });
+          pkgGrid.appendChild(btn);
+        });
+
+        updateCalculatedPrice();
+      }
+
+      function updateCalculatedPrice() {
+        const svc = db.services[selectedPlatform][selectedService];
+        const qty = Number(document.getElementById('custom-qty-input').value || 0);
+        const price = Math.max(0, Math.round((qty / svc.unit) * svc.pricePerUnit));
+        document.getElementById('calculated-price-display').textContent = formatNum(price);
+
+        const errEl = document.getElementById('qty-validation-msg');
+        if (qty < svc.min || qty > svc.max) {
+          errEl.textContent = `تعداد باید بین ${formatNum(svc.min)} تا ${formatNum(svc.max)} باشد.`;
+          errEl.hidden = false;
+        } else {
+          errEl.hidden = true;
+        }
+      }
+
+      function renderCart() {
+        document.getElementById('header-cart-count').textContent = formatNum(db.cart.length);
+      }
+
+      function renderModalCart() {
+        const listEl = document.getElementById('modal-cart-list');
+        listEl.innerHTML = '';
+        let total = 0;
+        if (db.cart.length === 0) {
+          listEl.innerHTML = '<p class="text-center font-body text-body-md text-on-surface-variant py-gutter-md">سبد خرید شما خالی است.</p>';
+        } else {
+          db.cart.forEach((item, idx) => {
+            total += item.price;
+            const row = document.createElement('div');
+            row.className = 'bg-soft-white border border-outline-variant rounded-md p-gutter-sm flex flex-col gap-gutter-xs';
+            row.innerHTML = `
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-title text-label-lg text-navy-primary">${item.platformName} — ${item.serviceName} ${item.reaction || ''}</span>
+                <button type="button" data-modal-del="${idx}" class="text-error p-1 cursor-pointer"><span class="material-symbols-outlined text-title-md">delete</span></button>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <input type="number" min="50" value="${item.qty}" data-modal-qty="${idx}" class="w-24 rounded border border-outline px-2 py-1 font-mono text-mono-md tabular-nums" dir="ltr">
+                <span class="font-label text-label-lg text-navy-primary tabular-nums">${formatNum(item.price)} تومان</span>
+              </div>
+            `;
+            listEl.appendChild(row);
+          });
+        }
+        document.getElementById('modal-final-total').textContent = `${formatNum(total)} تومان`;
+        document.getElementById('gateway-amount-display').textContent = `${formatNum(total)} تومان`;
+
+        listEl.querySelectorAll('[data-modal-qty]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const idx = Number(inp.getAttribute('data-modal-qty'));
+            const item = db.cart[idx];
+            const svc = db.services[item.platformId][item.serviceId];
+            const newQty = Math.max(svc.min, Math.min(svc.max, Number(inp.value || svc.min)));
+            item.qty = newQty;
+            item.price = Math.round((newQty / svc.unit) * svc.pricePerUnit);
+            saveDB(db);
+            renderCart();
+            renderModalCart();
+          });
+        });
+
+        listEl.querySelectorAll('[data-modal-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            db.cart.splice(Number(btn.getAttribute('data-modal-del')), 1);
+            saveDB(db);
+            renderCart();
+            renderModalCart();
+          });
+        });
+      }
+
+      document.querySelectorAll('.service-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedService = btn.getAttribute('data-service-tab');
+          renderBuilder();
+        });
+      });
+
+      document.querySelectorAll('.reaction-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedReaction = btn.getAttribute('data-reaction');
+          renderBuilder();
+        });
+      });
+
+      document.getElementById('custom-qty-input').addEventListener('input', updateCalculatedPrice);
+
+      document.getElementById('order-builder-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const svc = db.services[selectedPlatform][selectedService];
+        const plat = db.platforms[selectedPlatform];
+        const qty = Number(document.getElementById('custom-qty-input').value || 0);
+        const link = document.getElementById('target-link-input').value.trim();
+        if (qty < svc.min || qty > svc.max || !link) return;
+
+        db.cart.push({
+          platformId: selectedPlatform,
+          platformName: plat.name,
+          serviceId: selectedService,
+          serviceName: svc.name,
+          reaction: selectedService === 'post_reaction' ? selectedReaction : '',
+          qty,
+          link,
+          price: Math.round((qty / svc.unit) * svc.pricePerUnit)
+        });
+        saveDB(db);
+        renderCart();
+        const msg = document.getElementById('add-feedback-msg');
+        msg.hidden = false;
+        setTimeout(() => { msg.hidden = true; }, 2500);
+      });
+
+      function openCheckoutModal() {
+        renderModalCart();
+        document.getElementById('modal-step-cart').hidden = false;
+        document.getElementById('modal-step-gateway').hidden = true;
+        document.getElementById('modal-step-result').hidden = true;
+        document.getElementById('checkout-modal').hidden = false;
+      }
+
+      document.getElementById('open-cart-btn').addEventListener('click', openCheckoutModal);
+      document.getElementById('mobile-cart-nav-btn').addEventListener('click', openCheckoutModal);
+      document.getElementById('close-modal-btn').addEventListener('click', () => { document.getElementById('checkout-modal').hidden = true; });
+      document.getElementById('result-close-btn').addEventListener('click', () => { document.getElementById('checkout-modal').hidden = true; });
+
+      document.getElementById('go-to-gateway-btn').addEventListener('click', () => {
+        if (db.cart.length === 0) return;
+        document.getElementById('gateway-status-msg').hidden = true;
+        document.getElementById('zarinpal-sandbox-test-btn').hidden = true;
+        document.getElementById('modal-step-cart').hidden = true;
+        document.getElementById('modal-step-gateway').hidden = false;
+        fetch('/api/payment/config').then(r => r.json()).then(cfg => {
+          const badge = document.getElementById('gateway-mode-badge');
+          if (badge && cfg.mode) badge.textContent = cfg.mode === 'production' ? 'درگاه واقعی' : 'آزمایشی (Sandbox)';
+        }).catch(() => {});
+      });
+
+      function finalizeOrderLocal({ orderCode, refId, authority, mode, amount }) {
+        // Prevent duplicate order registration for the same Zarinpal Authority
+        if (authority && db.orders.some(o => o.authority === authority)) {
+          showReceiptResult(true, orderCode, refId, amount, 'این تراکنش قبلاً تأیید و ثبت شده است.');
+          return;
+        }
+        const customerName = document.getElementById('customer-name-input').value.trim() || 'مشتری تاجن';
+        const phone = document.getElementById('customer-phone-input').value.trim() || '۰۹۱۲۰۰۰۰۰۰۰';
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+        const dateTimeStr = `۱۴۰۵/۱۰/۰۷ - ${timeStr}`;
+        const totalPaid = db.cart.reduce((s, x) => s + x.price, 0) || Number(amount || 0);
+
+        db.cart.forEach((item, i) => {
+          const isPostSvc = item.serviceId === 'post_view' || item.serviceId === 'post_reaction';
+          db.orders.unshift({
+            id: db.cart.length > 1 ? `${orderCode}-${i + 1}` : orderCode,
+            customerName, phone, platform: item.platformName,
+            service: item.serviceName,
+            reaction: item.reaction || '',
+            qty: item.qty,
+            channelLink: isPostSvc ? '' : item.link,
+            postLink: isPostSvc ? item.link : '',
+            link: item.link,
+            amount: item.price,
+            currency: 'IRT',
+            refId: String(refId || ''),
+            authority: String(authority || ''),
+            gatewayMode: mode || 'sandbox',
+            date: dateTimeStr,
+            paymentStatus: 'پرداخت موفق',
+            orderStatus: 'در حال بررسی',
+            isNew: true
+          });
+        });
+        db.cart = [];
+        saveDB(db);
+        renderCart();
+        showReceiptResult(true, orderCode, refId, totalPaid, 'پرداخت با موفقیت تأیید شد و سفارش شما در پنل مدیریت ثبت گردید.');
+      }
+
+      function showReceiptResult(ok, orderCode, refId, amount, msg) {
+        document.getElementById('modal-step-cart').hidden = true;
+        document.getElementById('modal-step-gateway').hidden = true;
+        document.getElementById('modal-step-result').hidden = false;
+        if (ok) {
+          document.getElementById('result-icon-box').className = 'w-14 h-14 rounded-full mx-auto flex items-center justify-center bg-success-container text-on-success-container';
+          document.getElementById('result-icon-box').innerHTML = '<span class="material-symbols-outlined text-headline-lg">check_circle</span>';
+          document.getElementById('result-heading').textContent = 'پرداخت با موفقیت تأیید شد';
+          document.getElementById('result-message').textContent = msg;
+          document.getElementById('result-order-code').textContent = orderCode || '-';
+          document.getElementById('result-ref-id').textContent = refId || '-';
+          document.getElementById('result-paid-amount').textContent = `${formatNum(amount || 0)} تومان`;
+          document.getElementById('result-order-code-box').hidden = false;
+        } else {
+          document.getElementById('result-icon-box').className = 'w-14 h-14 rounded-full mx-auto flex items-center justify-center bg-error-container text-on-error-container';
+          document.getElementById('result-icon-box').innerHTML = '<span class="material-symbols-outlined text-headline-lg">cancel</span>';
+          document.getElementById('result-heading').textContent = 'پرداخت ناموفق بود';
+          document.getElementById('result-message').textContent = msg || 'تراکنش تأیید نشد و سفارشی ثبت نگردید.';
+          document.getElementById('result-order-code-box').hidden = true;
+        }
+      }
+
+      document.getElementById('zarinpal-pay-btn').addEventListener('click', async () => {
+        if (db.cart.length === 0) return;
+        const btn = document.getElementById('zarinpal-pay-btn');
+        const statusMsg = document.getElementById('gateway-status-msg');
+        const customerName = document.getElementById('customer-name-input').value.trim() || 'مشتری تاجن';
+        const phone = document.getElementById('customer-phone-input').value.trim();
+
+        btn.disabled = true;
+        btn.textContent = 'در حال اتصال به زرین‌پال...';
+        statusMsg.hidden = true;
+
+        try {
+          const res = await fetch('/api/payment/request', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ cart: db.cart, customerName, phone, currency: 'IRT' })
+          });
+          const data = await res.json();
+          if (res.ok && data.ok && data.gatewayUrl) {
+            window.location.href = data.gatewayUrl;
+            return;
+          }
+          statusMsg.textContent = data.error || 'خطا در برقراری ارتباط با درگاه زرین‌پال.';
+          statusMsg.hidden = false;
+        } catch (err) {
+          statusMsg.textContent = 'سرور درگاه در پیش‌نمایش استاتیک فعال نیست. برای آزمایش جریان پرداخت، از دکمه تست آزمایشی زیر استفاده کنید یا سرور Node را اجرا نمایید.';
+          statusMsg.hidden = false;
+          document.getElementById('zarinpal-sandbox-test-btn').hidden = false;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'انتقال به درگاه پرداخت زرین‌پال';
+        }
+      });
+
+      document.getElementById('zarinpal-sandbox-test-btn').addEventListener('click', () => {
+        if (db.cart.length === 0) return;
+        const orderCode = 'TJ-' + Math.floor(10500 + Math.random() * 89000);
+        const refId = String(Math.floor(10000000 + Math.random() * 89999999));
+        const authority = 'A000000000000000000000000000' + Math.floor(100000 + Math.random() * 899999);
+        const total = db.cart.reduce((s, x) => s + x.price, 0);
+        finalizeOrderLocal({ orderCode, refId, authority, mode: 'sandbox', amount: total });
+      });
+
+      document.getElementById('simulate-pay-fail').addEventListener('click', () => {
+        showReceiptResult(false, '', '', 0, 'تراکنش توسط کاربر لغو شد و سفارشی ثبت نگردید.');
+      });
+
+      // Handle Zarinpal server callback redirect parameters
+      (function handlePaymentCallback() {
+        const params = new URLSearchParams(window.location.search);
+        const payState = params.get('payment');
+        if (!payState) return;
+        document.getElementById('checkout-modal').hidden = false;
+        if (payState === 'success' || payState === 'already_verified') {
+          const orderCode = params.get('orderId') || '';
+          const refId = params.get('refId') || '';
+          const amount = Number(params.get('amount') || 0);
+          const authority = params.get('authority') || '';
+          const mode = params.get('mode') || 'sandbox';
+          finalizeOrderLocal({ orderCode, refId, authority, mode, amount });
+        } else {
+          showReceiptResult(false, '', '', 0, 'پرداخت توسط بانک تأیید نشد یا لغو گردید. هیچ سفارشی ثبت نشد.');
+        }
+      })();
+
+      document.getElementById('toggle-support-btn').addEventListener('click', () => {
+        const sup = db.support || {};
+        const pop = document.getElementById('support-popup');
+        pop.hidden = !pop.hidden;
+        document.getElementById('support-empty-notice').hidden = Boolean(sup.telegramId || sup.smsNumber || sup.phoneNumber);
+        document.getElementById('support-tg-link').href = sup.telegramId ? `https://t.me/${sup.telegramId.replace('@', '')}` : '#';
+        document.getElementById('support-sms-link').href = sup.smsNumber ? `sms:${sup.smsNumber}` : '#';
+        document.getElementById('support-tel-link').href = sup.phoneNumber ? `tel:${sup.phoneNumber}` : '#';
+      });
+      document.getElementById('close-support-btn').addEventListener('click', () => { document.getElementById('support-popup').hidden = true; });
+
+      // Top Banner Slider (auto-advance every 5 seconds)
+      (function initHeroSlider() {
+        const slides = Array.from(document.querySelectorAll('.hero-slide'));
+        const dots = Array.from(document.querySelectorAll('.hero-dot'));
+        if (slides.length === 0) return;
+        let currentSlide = 0;
+        let timer = null;
+
+        function showSlide(idx) {
+          currentSlide = (idx + slides.length) % slides.length;
+          slides.forEach((s, i) => {
+            const active = i === currentSlide;
+            s.classList.toggle('opacity-100', active);
+            s.classList.toggle('opacity-0', !active);
+            s.classList.toggle('pointer-events-none', !active);
+          });
+          dots.forEach((d, i) => {
+            const active = i === currentSlide;
+            d.className = active
+              ? 'hero-dot w-5 h-2 rounded-full bg-navy-primary transition-all cursor-pointer'
+              : 'hero-dot w-2 h-2 rounded-full bg-surface/80 border border-outline transition-all cursor-pointer';
+          });
+        }
+
+        function resetTimer() {
+          if (timer) clearInterval(timer);
+          timer = setInterval(() => showSlide(currentSlide + 1), 5000);
+        }
+
+        dots.forEach((dot, i) => {
+          dot.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showSlide(i);
+            resetTimer();
+          });
+        });
+
+        slides.forEach((slide) => {
+          slide.addEventListener('click', () => {
+            const platId = slide.getAttribute('data-slide-platform');
+            if (platId && db.platforms[platId] && db.platforms[platId].active) {
+              selectedPlatform = platId;
+              renderPlatforms();
+              renderBuilder();
+              document.getElementById('service-builder').scrollIntoView({ behavior: 'smooth' });
+            }
+          });
+        });
+
+        resetTimer();
+      })();
+
+      renderPlatforms();
+      renderBuilder();
+      renderCart();
+    })();
+  </script>
+
+
+</body></html>
